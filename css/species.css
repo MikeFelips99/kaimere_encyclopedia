@@ -292,6 +292,10 @@
     gap: 22px;
 }
 
+.species-group {
+    display: contents;
+}
+
 .species-entry {
     display: flex;
     flex-direction: column;
@@ -397,8 +401,8 @@
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
-    .species-entry-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    .species-group {
+        display: contents;
     }
 
     .species-search-controls {
