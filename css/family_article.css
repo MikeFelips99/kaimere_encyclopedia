@@ -100,8 +100,11 @@
     font-size: 1.9rem;
 }
 
+/* Four-column classification table */
+
 .classification-table {
     width: 100%;
+    table-layout: fixed;
     border-collapse: collapse;
     font-size: 1.05rem;
     line-height: 1.45;
@@ -110,19 +113,34 @@
 .classification-table th,
 .classification-table td {
     text-align: left;
-    padding: 9px 10px;
+    padding: 12px 8px;
     border-bottom: 1px solid #d9cbbd;
     vertical-align: top;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
 }
 
+/* Taxonomic rank */
 .classification-table th {
-    width: 36%;
+    width: 18%;
     color: var(--plum);
     font-weight: 600;
 }
 
-.classification-table td {
-    overflow-wrap: anywhere;
+/* Scientific name */
+.classification-table td:nth-child(2) {
+    width: 25%;
+}
+
+/* Etymology */
+.classification-table td:nth-child(3) {
+    width: 28%;
+}
+
+/* English meaning */
+.classification-table td:nth-child(4) {
+    width: 29%;
 }
 
 .classification-note {
@@ -252,17 +270,69 @@
         grid-template-columns: 1fr;
     }
 
+    .family-return {
+        flex-direction: column;
+    }
+}
+
+/* Classification table: mobile layout */
+@media (max-width: 700px) {
+
     .classification-box {
-        padding: 15px;
+        padding: 18px;
+    }
+
+    .classification-table,
+    .classification-table tbody {
+        display: block;
+        width: 100%;
+    }
+
+    .classification-table tr {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 5px;
+        padding: 14px 0;
+        border-bottom: 1px solid #d9cbbd;
     }
 
     .classification-table th,
     .classification-table td {
-        padding: 8px 6px;
+        display: block;
+        width: 100% !important;
+        padding: 3px 0;
+        border: 0;
+        overflow-wrap: normal;
+        word-break: normal;
     }
 
-    .family-return {
-        flex-direction: column;
+    .classification-table th {
+        font-size: 1.05rem;
+        margin-bottom: 5px;
+    }
+
+    .classification-table td {
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+
+    /* Identify the three information columns */
+    .classification-table td:nth-child(2)::before {
+        content: "Scientific name: ";
+        font-weight: 600;
+        color: var(--plum);
+    }
+
+    .classification-table td:nth-child(3)::before {
+        content: "Etymology: ";
+        font-weight: 600;
+        color: var(--plum);
+    }
+
+    .classification-table td:nth-child(4)::before {
+        content: "Meaning: ";
+        font-weight: 600;
+        color: var(--plum);
     }
 }
 
